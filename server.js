@@ -8,13 +8,28 @@ app.use(express.json())
 let bookings = []
 
 app.post('/bookings', (req, res) => {
-  const { name, email } = req.body
+  const { name, email, phone, barbershopId, barbershopName, service, price, slot, date, paymentMethod, paymentDraft } = req.body
 
-  if (!name || !email) {
-    return res.status(400).json({ error: 'Nome e email são obrigatórios' })
+  if (!name || !email || !phone || !barbershopId || !service || !slot || !paymentMethod) {
+    return res.status(400).json({ error: 'Dados obrigatórios do agendamento ausentes' })
   }
 
-  const newBooking = { id: bookings.length + 1, name, email }
+  const newBooking = {
+    id: bookings.length + 1,
+    name,
+    email,
+    phone,
+    barbershopId,
+    barbershopName,
+    service,
+    price,
+    date,
+    slot,
+    paymentMethod,
+    paymentDraft,
+    status: paymentMethod === 'card' ? 'paid' : 'pending_payment',
+    createdAt: new Date().toISOString(),
+  }
   bookings.push(newBooking)
   res.status(201).json(newBooking)
 })
