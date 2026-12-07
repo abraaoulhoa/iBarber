@@ -110,7 +110,7 @@ const getWhatsAppUrl = (shop) => {
 function SplashScreen({ visible }) {
   return (
     <div className={`splash-screen ${visible ? 'is-visible' : ''}`}>
-      <img src="/logo.png" alt="iBarber" />
+      <img src="/logo.svg" alt="iBarber" />
       <span>Encontrando barbearias próximas...</span>
     </div>
   )
@@ -223,7 +223,6 @@ function BarberMap({ shops, highlightedShop, focusedShop, userLocation, onSelect
 function App() {
   const [showSplash, setShowSplash] = useState(true)
   const [userLocation, setUserLocation] = useState(fallbackLocation)
-  const [locationStatus, setLocationStatus] = useState('Usando localizacao aproximada')
   const [isTracking, setIsTracking] = useState(false)
   const [nearbyCollapsed, setNearbyCollapsed] = useState(false)
   const [isOpeningShop, setIsOpeningShop] = useState(false)
@@ -271,22 +270,15 @@ function App() {
       accuracy: Math.round(position.coords.accuracy),
       label: 'Sua localizacao',
     })
-    setLocationStatus(`Rastreando voce em tempo real (${Math.round(position.coords.accuracy)}m)`)
   }
 
   const startTrackingLocation = () => {
-    if (!navigator.geolocation) {
-      setLocationStatus('Seu navegador nao suporta localizacao')
-      return
-    }
-
-    setLocationStatus('Buscando sua localizacao...')
+    if (!navigator.geolocation) return
 
     navigator.geolocation.getCurrentPosition(
       updateUserLocation,
       () => {
         setIsTracking(false)
-        setLocationStatus('Permita a localizacao no navegador para rastrear onde voce esta')
       },
       { enableHighAccuracy: true, timeout: 10000, maximumAge: 5000 },
     )
@@ -302,7 +294,6 @@ function App() {
       },
       () => {
         setIsTracking(false)
-        setLocationStatus('Nao consegui rastrear sua localizacao agora')
       },
       {
         enableHighAccuracy: true,
@@ -443,7 +434,7 @@ function App() {
             </div>
           </div>
         )}
-        <section className="barbershop-hero" style={{ backgroundImage: `linear-gradient(90deg, rgba(16, 24, 22, 0.82), rgba(16, 24, 22, 0.38)), url(${selectedShop.image})` }}>
+        <section className="barbershop-hero" style={{ backgroundImage: `linear-gradient(90deg, rgba(19, 34, 29, 0.86), rgba(19, 34, 29, 0.34)), url(${selectedShop.image})` }}>
           <button className="hero-back-button" type="button" onClick={() => setSelectedShop(null)}>
             <ArrowLeft size={19} />
             Voltar para o mapa
@@ -743,7 +734,7 @@ function App() {
     <main className={`app-shell ${nearbyCollapsed ? 'nearby-is-collapsed' : ''}`}>
       <SplashScreen visible={showSplash} />
       <div className={`route-transition ${isOpeningShop ? 'is-active' : ''}`}>
-        <img src="/favicon.png" alt="" />
+        <img src="/favicon.svg" alt="" />
       </div>
       <section className="map-panel">
         <BarberMap
@@ -756,10 +747,7 @@ function App() {
 
         <div className="top-bar">
           <div className="brand-lockup">
-            <img className="brand-logo" src="/logo.png" alt="iBarber" />
-            <div>
-              <span>{locationStatus}</span>
-            </div>
+            <img className="brand-logo" src="/logo.svg" alt="iBarber" />
           </div>
 
           <button

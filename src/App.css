@@ -2,11 +2,15 @@
 @import "tw-animate-css";
 
 :root {
-  color: #111816;
-  background: #eef2ef;
+  color: #17211e;
+  background: #f3f5f2;
   font-family:
     Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 * {
@@ -17,7 +21,7 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background: #eef2ef;
+  background: #f3f5f2;
 }
 
 button,
@@ -38,6 +42,15 @@ button {
 button:active {
   opacity: 0.72;
   transform: scale(0.98);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(47, 105, 81, 0.34);
+  outline-offset: 3px;
 }
 
 .app-shell {
@@ -537,25 +550,6 @@ button:active {
   width: 112px;
   height: auto;
   flex: 0 0 auto;
-}
-
-.brand-lockup strong,
-.brand-lockup span {
-  display: block;
-}
-
-.brand-lockup strong {
-  font-size: 1rem;
-  line-height: 1.1;
-}
-
-.brand-lockup span {
-  max-width: 330px;
-  overflow: hidden;
-  color: #65706b;
-  font-size: 0.82rem;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .icon-button {
@@ -1432,10 +1426,6 @@ button:active {
     right: 12px;
   }
 
-  .brand-lockup span {
-    max-width: 210px;
-  }
-
   .brand-logo {
     width: 94px;
   }
@@ -1481,4 +1471,593 @@ button:active {
   .checkout-bar button {
     width: 100%;
   }
+}
+
+:root {
+  --ink: #17211e;
+  --muted: #748079;
+  --line: #e4e9e5;
+  --surface: #ffffff;
+  --canvas: #f3f5f2;
+  --forest: #244b3b;
+  --forest-deep: #19372b;
+  --accent: #c28a52;
+  --soft-green: #eef4ef;
+  --shadow-card: 0 10px 28px rgba(27, 44, 36, 0.07);
+}
+
+body,
+.barbershop-page,
+.booking-panel {
+  color: var(--ink);
+  background: var(--canvas);
+}
+
+.app-shell {
+  background: var(--canvas);
+}
+
+.booking-panel {
+  gap: 20px;
+  padding: 26px 22px;
+  border-left: 1px solid var(--line);
+  box-shadow: -12px 0 36px rgba(27, 44, 36, 0.045);
+}
+
+.map-panel,
+.map-surface {
+  background: #e9eee9;
+}
+
+.leaflet-tile-pane {
+  filter: saturate(0.42) brightness(1.035) contrast(0.96);
+}
+
+.brand-lockup,
+.search-bar,
+.icon-button,
+.map-filter-bar button,
+.tracking-pill {
+  border-color: rgba(32, 54, 44, 0.08);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 8px 26px rgba(24, 40, 32, 0.12);
+  backdrop-filter: blur(16px);
+}
+
+.brand-lockup {
+  gap: 12px;
+  min-height: 62px;
+  border-radius: 20px;
+  padding: 6px;
+}
+
+.top-bar {
+  justify-content: flex-start;
+}
+
+.brand-logo {
+  width: 148px;
+}
+
+.search-bar {
+  top: 96px;
+  border-radius: 18px;
+  padding: 15px 18px;
+}
+
+.search-bar svg {
+  flex: 0 0 auto;
+  color: var(--forest);
+}
+
+.search-bar input::placeholder,
+.customer-form input::placeholder,
+.payment-editor input::placeholder,
+.review-screen textarea::placeholder {
+  color: #98a19b;
+}
+
+.map-filter-bar {
+  top: 162px;
+  gap: 9px;
+}
+
+.map-filter-bar button {
+  border-radius: 999px;
+  padding: 10px 15px;
+  color: #48564e;
+  font-weight: 750;
+}
+
+.map-filter-bar button.is-selected,
+.nearby-actions > strong,
+.checkout-bar button,
+.review-submit,
+.success-modal button,
+.map-shop-popup button {
+  border-color: var(--forest);
+  color: #fff;
+  background: var(--forest);
+}
+
+.map-filter-bar button.is-selected:hover,
+.checkout-bar button:not(:disabled):hover,
+.review-submit:not(:disabled):hover {
+  background: var(--forest-deep);
+}
+
+.tracking-pill {
+  top: 220px;
+  border-radius: 999px;
+  color: #55635b;
+  font-weight: 750;
+}
+
+.tracking-pill.is-on {
+  color: #276343;
+}
+
+.icon-button {
+  width: 48px;
+  height: 48px;
+  border-radius: 17px;
+  border-color: var(--forest);
+  color: #fff;
+  background: var(--forest);
+}
+
+.icon-button.is-tracking {
+  border-color: var(--forest);
+  color: #fff;
+  background: var(--forest);
+}
+
+.nearby-header span,
+.detail-heading span,
+.checkout-bar span,
+.sort-row span,
+.page-section-heading span,
+.info-card span,
+.appointment-summary span {
+  color: var(--muted);
+}
+
+.nearby-header h1 {
+  letter-spacing: -0.045em;
+  font-size: clamp(1.7rem, 2.4vw, 2.1rem);
+}
+
+.nearby-actions > strong {
+  min-width: 42px;
+  height: 42px;
+  border-radius: 15px;
+}
+
+.collapse-nearby-button,
+.floating-nearby-toggle {
+  border-radius: 15px;
+}
+
+.floating-nearby-toggle {
+  color: #fff;
+  background: var(--forest);
+}
+
+.sort-row,
+.shop-card,
+.detail-sheet,
+.info-panel,
+.booking-flow,
+.info-card,
+.appointment-summary,
+.service-row,
+.slot-grid button,
+.date-grid button,
+.payment-grid button,
+.customer-form input,
+.payment-editor,
+.review-screen,
+.payment-editor input,
+.payment-editor select,
+.review-screen textarea,
+.star-rating button {
+  border-color: var(--line);
+  border-radius: 16px;
+}
+
+.sort-row,
+.shop-card,
+.detail-sheet,
+.info-panel,
+.booking-flow,
+.info-card,
+.service-row,
+.slot-grid button,
+.date-grid button,
+.payment-grid button,
+.customer-form input,
+.payment-editor,
+.review-screen,
+.payment-editor input,
+.payment-editor select,
+.review-screen textarea,
+.star-rating button {
+  background: var(--surface);
+}
+
+.sort-row {
+  padding: 12px 15px;
+}
+
+.sort-row select {
+  color: var(--ink);
+}
+
+.shop-list {
+  gap: 12px;
+}
+
+.shop-card {
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 14px;
+  padding: 12px;
+  box-shadow: 0 2px 8px rgba(27, 44, 36, 0.025);
+}
+
+.shop-card:hover,
+.shop-card.is-active {
+  border-color: rgba(36, 75, 59, 0.42);
+  background: #fcfdfb;
+  box-shadow: var(--shadow-card);
+  transform: translateY(-2px);
+}
+
+.shop-photo {
+  width: 76px;
+  height: 76px;
+  border-radius: 13px;
+  box-shadow: none;
+}
+
+.shop-title-row strong {
+  color: var(--ink);
+  font-size: 0.96rem;
+  letter-spacing: -0.02em;
+}
+
+.shop-title-row span,
+.detail-heading strong {
+  color: #a66c36;
+}
+
+.shop-card p {
+  color: #68756d;
+}
+
+.shop-card small {
+  color: #7a867f;
+}
+
+.shop-card-footer span {
+  padding: 5px 9px;
+  background: #f1f4f1;
+  color: #59665e;
+  font-weight: 700;
+}
+
+.shop-card-footer .is-open {
+  color: #267046 !important;
+  background: #eaf5ee;
+}
+
+.shop-card-footer .is-closed {
+  color: #8b5a48 !important;
+  background: #f7efeb;
+}
+
+.shop-card-footer .is-favorite {
+  color: #a34448;
+  background: #fbefef;
+}
+
+.detail-sheet {
+  padding: 18px;
+  box-shadow: var(--shadow-card);
+}
+
+.detail-photo {
+  border-radius: 16px;
+}
+
+.specialties span,
+.page-specialties span {
+  border-color: var(--line);
+  border-radius: 999px;
+  color: #526057;
+  background: #f7f9f7;
+  font-weight: 700;
+}
+
+.service-row {
+  padding: 15px;
+  color: var(--ink);
+}
+
+.service-row:hover,
+.slot-grid button:hover:not(:disabled),
+.date-grid button:hover,
+.payment-grid button:hover {
+  border-color: rgba(36, 75, 59, 0.38);
+  background: #f8faf8;
+}
+
+.service-row.is-selected,
+.slot-grid button.is-selected,
+.payment-grid button.is-selected,
+.date-grid button.is-selected {
+  border-color: var(--forest);
+  color: var(--forest-deep);
+  background: var(--soft-green);
+  box-shadow: inset 0 0 0 1px var(--forest);
+}
+
+.customer-form input:focus,
+.payment-editor input:focus,
+.payment-editor select:focus,
+.review-screen textarea:focus {
+  border-color: var(--forest);
+}
+
+.checkout-bar {
+  border-color: var(--line);
+}
+
+.checkout-bar strong {
+  color: var(--ink);
+}
+
+.checkout-bar button,
+.review-submit,
+.finish-service-button {
+  border-radius: 14px;
+}
+
+.finish-service-button,
+.whatsapp-button {
+  border-radius: 14px;
+}
+
+.whatsapp-button {
+  background: #23845a;
+}
+
+.appointment-summary {
+  background: #f6f8f6;
+}
+
+.barbershop-hero {
+  min-height: 48vh;
+}
+
+.barbershop-hero h1 {
+  letter-spacing: -0.055em;
+}
+
+.barbershop-hero-content > span {
+  color: #e5bf8c;
+}
+
+.barbershop-content {
+  gap: 24px;
+}
+
+.info-panel,
+.booking-flow {
+  border-color: var(--line);
+  border-radius: 22px;
+  box-shadow: 0 16px 44px rgba(27, 44, 36, 0.075);
+}
+
+.info-panel {
+  padding: 18px;
+}
+
+.booking-flow {
+  gap: 22px;
+  padding: 24px;
+}
+
+.info-card {
+  padding: 15px;
+}
+
+.info-card svg {
+  color: var(--forest);
+}
+
+.info-card strong,
+.appointment-summary strong {
+  color: var(--ink);
+}
+
+.page-section-heading h2 {
+  letter-spacing: -0.04em;
+}
+
+.step-block h3 {
+  color: #293630;
+  letter-spacing: -0.02em;
+}
+
+.hero-back-button,
+.hero-favorite-button {
+  border-radius: 15px;
+}
+
+.hero-back-button:hover,
+.hero-favorite-button:hover {
+  background: rgba(19, 34, 29, 0.8);
+}
+
+.success-modal {
+  border-radius: 24px;
+}
+
+.success-modal button {
+  border-radius: 14px;
+}
+
+.success-modal h2 {
+  letter-spacing: -0.04em;
+}
+
+.success-icon {
+  background: var(--forest);
+}
+
+.status-message.success {
+  color: #276343;
+  background: #eaf5ee;
+}
+
+.status-message.error {
+  color: #8b3d38;
+  background: #faedeb;
+}
+
+.user-location-marker span {
+  background: #3478d4;
+  box-shadow: 0 0 0 7px rgba(52, 120, 212, 0.16);
+}
+
+.barber-pin-marker img {
+  animation: none;
+  filter: drop-shadow(0 5px 8px rgba(27, 44, 36, 0.2));
+}
+
+.barber-pin-marker:nth-of-type(2n) img,
+.barber-pin-marker:nth-of-type(3n) img,
+.barber-pin-marker:nth-of-type(5n) img {
+  animation: none;
+}
+
+.leaflet-control-zoom a {
+  color: var(--ink) !important;
+}
+
+.leaflet-control-zoom,
+.leaflet-popup-content-wrapper {
+  border: 1px solid rgba(32, 54, 44, 0.08);
+  border-radius: 14px !important;
+  box-shadow: 0 8px 24px rgba(24, 40, 32, 0.14);
+}
+
+.leaflet-control-zoom a {
+  border-bottom-color: var(--line) !important;
+}
+
+.leaflet-popup-content-wrapper {
+  padding: 2px;
+}
+
+.map-shop-popup {
+  gap: 9px;
+  padding: 12px;
+}
+
+.map-shop-popup img {
+  border-radius: 11px;
+}
+
+.map-shop-popup strong {
+  color: var(--ink);
+}
+
+.map-shop-popup span {
+  color: var(--muted);
+}
+
+.map-shop-popup button {
+  border-radius: 11px;
+}
+
+.splash-screen {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(194, 138, 82, 0.12), transparent 34%),
+    #f7f8f6;
+}
+
+.splash-screen img {
+  width: min(320px, 76vw);
+}
+
+.splash-screen span {
+  color: #68756d;
+  font-weight: 650;
+}
+
+.route-transition {
+  background: rgba(25, 55, 43, 0.94);
+}
+
+@media (max-width: 980px) {
+  .app-shell,
+  .app-shell.nearby-is-collapsed {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-panel {
+    padding: 22px 18px;
+    border-left: 0;
+  }
+
+  .barbershop-content {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 620px) {
+  .brand-logo {
+    width: 132px;
+  }
+
+  .brand-lockup {
+    min-height: 56px;
+    padding-right: 12px;
+  }
+
+  .search-bar {
+    top: 84px;
+  }
+
+  .map-filter-bar {
+    top: 145px;
+  }
+
+  .tracking-pill {
+    top: 198px;
+  }
+
+  .shop-card {
+    grid-template-columns: 62px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .shop-photo {
+    width: 62px;
+    height: 62px;
+  }
+
+  .booking-flow,
+  .info-panel {
+    border-radius: 18px;
+  }
+}
+
+.map-filter-bar {
+  scrollbar-width: none;
+}
+
+.map-filter-bar::-webkit-scrollbar {
+  display: none;
 }
